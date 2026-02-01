@@ -28,21 +28,23 @@ export default function Header() {
     const handleLogout = () => {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
-        router.push('/');
+        window.location.href = '/';
     };
 
     return (
-        <header className="w-full bg-white border-b border-gray-200 py-4 px-6 flex justify-between items-center sticky top-0 z-50">
-            <div className="flex items-center">
-                <h1 className="text-xl font-bold text-gray-900">BrandQuest</h1>
+        <header className="w-full h-20 bg-navy border-b border-border-gray px-6 flex justify-between items-center sticky top-0 z-50">
+            <div className="flex items-center gap-2">
+                <h1 className="text-3xl font-serif font-bold text-white tracking-tight">
+                    Brand<span className="text-rocket-orange">Quest</span>
+                </h1>
             </div>
 
             <div className="flex items-center gap-4">
                 {user ? (
                     <div className="flex items-center gap-3">
                         <div className="text-right hidden sm:block">
-                            <p className="text-sm font-medium text-gray-900">{user.name}</p>
-                            <p className="text-xs text-gray-500">@{user.handle}</p>
+                            <p className="text-sm font-serif font-medium tracking-wide text-white">{user.name}</p>
+                            <p className="text-xs text-text-secondary">@{user.handle}</p>
                         </div>
                         {user.profile_image_url ? (
                             <img
@@ -62,15 +64,8 @@ export default function Header() {
                             Logout
                         </button>
                     </div>
-                ) : (
-                    <button
-                        onClick={() => router.push('/login')}
-                        className="px-4 py-2 text-sm font-medium text-white bg-black hover:bg-gray-800 rounded-md transition-colors"
-                    >
-                        Login
-                    </button>
-                )}
+                ) : null}
             </div>
-        </header>
+        </header >
     );
 }
